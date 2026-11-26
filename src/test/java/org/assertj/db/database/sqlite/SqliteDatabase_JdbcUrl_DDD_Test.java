@@ -20,6 +20,7 @@ import static org.assertj.db.output.Outputs.output;
 
 import java.io.ByteArrayOutputStream;
 import java.sql.Date;
+import java.sql.Timestamp;
 
 import org.assertj.core.api.Assertions;
 import org.assertj.db.common.NeedReload;
@@ -80,14 +81,14 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .valueAtEndPoint().toStream(byteArrayOutputStream10);
 
     Assertions.assertThat(byteArrayOutputStream0).hasToString(String.format("[teSt table]%n"
-      + "|-----------|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "|           |         | *         |           |           |           |           |            |           |           |           |           |            |            |            |            |            |            |            |                       |            |%n"
-      + "|           | PRIMARY | VAR1      | VAR2      | VAR3      | VAR4      | VAR5      | VAR6       | VAR7      | VAR8      | VAR9      | VAR10     | VAR11      | VAR12      | VAR13      | VAR14      | VAR15      | VAR16      | VAR17      | VAR18                 | VAR19      |%n"
-      + "|           | KEY     | (NUMBER)  | (TEXT)    | (TEXT)    | (TEXT)    | (TEXT)    | (DATE)     | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)   | (TEXT)     | (TEXT)     | (NUMBER)   | (NUMBER)   | (NUMBER)   | (TEXT)     | (TEXT)                | (TEXT)     |%n"
-      + "|           |         | Index : 0 | Index : 1 | Index : 2 | Index : 3 | Index : 4 | Index : 5  | Index : 6 | Index : 7 | Index : 8 | Index : 9 | Index : 10 | Index : 11 | Index : 12 | Index : 13 | Index : 14 | Index : 15 | Index : 16 | Index : 17            | Index : 18 |%n"
-      + "|-----------|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "| Index : 0 | 1       | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 20         | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23 09:01:00.0 | 12         |%n"
-      + "|-----------|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"));
+      + "|-----------|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "|           |         | *         |           |           |           |           |            |           |           |           |           |            |            |            |            |            |            |            |                               |            |%n"
+      + "|           | PRIMARY | VAR1      | VAR2      | VAR3      | VAR4      | VAR5      | VAR6       | VAR7      | VAR8      | VAR9      | VAR10     | VAR11      | VAR12      | VAR13      | VAR14      | VAR15      | VAR16      | VAR17      | VAR18                         | VAR19      |%n"
+      + "|           | KEY     | (NUMBER)  | (TEXT)    | (TEXT)    | (TEXT)    | (TEXT)    | (DATE)     | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)   | (TEXT)     | (TEXT)     | (NUMBER)   | (NUMBER)   | (NUMBER)   | (TEXT)     | (DATE_TIME)                   | (TEXT)     |%n"
+      + "|           |         | Index : 0 | Index : 1 | Index : 2 | Index : 3 | Index : 4 | Index : 5  | Index : 6 | Index : 7 | Index : 8 | Index : 9 | Index : 10 | Index : 11 | Index : 12 | Index : 13 | Index : 14 | Index : 15 | Index : 16 | Index : 17                    | Index : 18 |%n"
+      + "|-----------|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "| Index : 0 | 1       | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 20         | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23T09:01:00.000000000 | 12         |%n"
+      + "|-----------|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"));
     Assertions.assertThat(byteArrayOutputStream1).hasToString(String.format("[Column at index 0 (column name : VAR1) of teSt table]%n"
       + "|-----------|----------|%n"
       + "|           | VAR1     |%n"
@@ -103,14 +104,14 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       + "| 1        |%n"
       + "|----------|%n"));
     Assertions.assertThat(byteArrayOutputStream3).hasToString(String.format("[Row at index 0 of teSt table]%n"
-      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "|         | *         |           |           |           |           |            |           |           |           |           |            |            |            |            |            |            |            |                       |            |%n"
-      + "| PRIMARY | VAR1      | VAR2      | VAR3      | VAR4      | VAR5      | VAR6       | VAR7      | VAR8      | VAR9      | VAR10     | VAR11      | VAR12      | VAR13      | VAR14      | VAR15      | VAR16      | VAR17      | VAR18                 | VAR19      |%n"
-      + "| KEY     | (NUMBER)  | (TEXT)    | (TEXT)    | (TEXT)    | (TEXT)    | (DATE)     | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)   | (TEXT)     | (TEXT)     | (NUMBER)   | (NUMBER)   | (NUMBER)   | (TEXT)     | (TEXT)                | (TEXT)     |%n"
-      + "|         | Index : 0 | Index : 1 | Index : 2 | Index : 3 | Index : 4 | Index : 5  | Index : 6 | Index : 7 | Index : 8 | Index : 9 | Index : 10 | Index : 11 | Index : 12 | Index : 13 | Index : 14 | Index : 15 | Index : 16 | Index : 17            | Index : 18 |%n"
-      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "| 1       | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 20         | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23 09:01:00.0 | 12         |%n"
-      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"));
+      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "|         | *         |           |           |           |           |            |           |           |           |           |            |            |            |            |            |            |            |                               |            |%n"
+      + "| PRIMARY | VAR1      | VAR2      | VAR3      | VAR4      | VAR5      | VAR6       | VAR7      | VAR8      | VAR9      | VAR10     | VAR11      | VAR12      | VAR13      | VAR14      | VAR15      | VAR16      | VAR17      | VAR18                         | VAR19      |%n"
+      + "| KEY     | (NUMBER)  | (TEXT)    | (TEXT)    | (TEXT)    | (TEXT)    | (DATE)     | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)   | (TEXT)     | (TEXT)     | (NUMBER)   | (NUMBER)   | (NUMBER)   | (TEXT)     | (DATE_TIME)                   | (TEXT)     |%n"
+      + "|         | Index : 0 | Index : 1 | Index : 2 | Index : 3 | Index : 4 | Index : 5  | Index : 6 | Index : 7 | Index : 8 | Index : 9 | Index : 10 | Index : 11 | Index : 12 | Index : 13 | Index : 14 | Index : 15 | Index : 16 | Index : 17                    | Index : 18 |%n"
+      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "| 1       | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 20         | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23T09:01:00.000000000 | 12         |%n"
+      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"));
     Assertions.assertThat(byteArrayOutputStream4).hasToString(String.format("[Value at index 0 (column name : VAR1) of Row at index 0 of teSt table]%n"
       + "|----------|%n"
       + "| VAR1     |%n"
@@ -119,36 +120,36 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       + "| 1        |%n"
       + "|----------|%n"));
     Assertions.assertThat(byteArrayOutputStream5).hasToString(String.format("[Changes on teSt table of '/jdbc:sqlite:target/testDerby.db']%n"
-      + "|-----------|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "|           |              |       |         |                | *         |           |           |           |           |            |           |           |           |           |            |            |            |            |            |            |            |                       |            |%n"
-      + "|           | TYPE         | TABLE | PRIMARY |                | VAR1      | VAR2      | VAR3      | VAR4      | VAR5      | VAR6       | VAR7      | VAR8      | VAR9      | VAR10     | VAR11      | VAR12      | VAR13      | VAR14      | VAR15      | VAR16      | VAR17      | VAR18                 | VAR19      |%n"
-      + "|           |              |       | KEY     |                | (NUMBER)  | (TEXT)    | (TEXT)    | (TEXT)    | (TEXT)    | (DATE)     | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)   | (TEXT)     | (TEXT)     | (NUMBER)   | (NUMBER)   | (NUMBER)   | (TEXT)     | (TEXT)                | (TEXT)     |%n"
-      + "|           |              |       |         |                | Index : 0 | Index : 1 | Index : 2 | Index : 3 | Index : 4 | Index : 5  | Index : 6 | Index : 7 | Index : 8 | Index : 9 | Index : 10 | Index : 11 | Index : 12 | Index : 13 | Index : 14 | Index : 15 | Index : 16 | Index : 17            | Index : 18 |%n"
-      + "|-----------|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "|           |              |       |         | At start point | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 7          | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23 09:01:00.0 | 12         |%n"
-      + "| Index : 0 | MODIFICATION | teSt  | 1       |----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "|           |              |       |         | At end point   | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 20         | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23 09:01:00.0 | 12         |%n"
-      + "|-----------|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"));
+      + "|-----------|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "|           |              |       |         |                | *         |           |           |           |           |            |           |           |           |           |            |            |            |            |            |            |            |                               |            |%n"
+      + "|           | TYPE         | TABLE | PRIMARY |                | VAR1      | VAR2      | VAR3      | VAR4      | VAR5      | VAR6       | VAR7      | VAR8      | VAR9      | VAR10     | VAR11      | VAR12      | VAR13      | VAR14      | VAR15      | VAR16      | VAR17      | VAR18                         | VAR19      |%n"
+      + "|           |              |       | KEY     |                | (NUMBER)  | (TEXT)    | (TEXT)    | (TEXT)    | (TEXT)    | (DATE)     | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)   | (TEXT)     | (TEXT)     | (NUMBER)   | (NUMBER)   | (NUMBER)   | (TEXT)     | (DATE_TIME)                   | (TEXT)     |%n"
+      + "|           |              |       |         |                | Index : 0 | Index : 1 | Index : 2 | Index : 3 | Index : 4 | Index : 5  | Index : 6 | Index : 7 | Index : 8 | Index : 9 | Index : 10 | Index : 11 | Index : 12 | Index : 13 | Index : 14 | Index : 15 | Index : 16 | Index : 17                    | Index : 18 |%n"
+      + "|-----------|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "|           |              |       |         | At start point | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 7          | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23T09:01:00.000000000 | 12         |%n"
+      + "| Index : 0 | MODIFICATION | teSt  | 1       |----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "|           |              |       |         | At end point   | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 20         | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23T09:01:00.000000000 | 12         |%n"
+      + "|-----------|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"));
     Assertions.assertThat(byteArrayOutputStream6).hasToString(String.format("[Change at index 0 (with primary key : [1]) of Changes on teSt table of '/jdbc:sqlite:target/testDerby.db']%n"
-      + "|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "|              |       |         |                | *         |           |           |           |           |            |           |           |           |           |            |            |            |            |            |            |            |                       |            |%n"
-      + "| TYPE         | TABLE | PRIMARY |                | VAR1      | VAR2      | VAR3      | VAR4      | VAR5      | VAR6       | VAR7      | VAR8      | VAR9      | VAR10     | VAR11      | VAR12      | VAR13      | VAR14      | VAR15      | VAR16      | VAR17      | VAR18                 | VAR19      |%n"
-      + "|              |       | KEY     |                | (NUMBER)  | (TEXT)    | (TEXT)    | (TEXT)    | (TEXT)    | (DATE)     | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)   | (TEXT)     | (TEXT)     | (NUMBER)   | (NUMBER)   | (NUMBER)   | (TEXT)     | (TEXT)                | (TEXT)     |%n"
-      + "|              |       |         |                | Index : 0 | Index : 1 | Index : 2 | Index : 3 | Index : 4 | Index : 5  | Index : 6 | Index : 7 | Index : 8 | Index : 9 | Index : 10 | Index : 11 | Index : 12 | Index : 13 | Index : 14 | Index : 15 | Index : 16 | Index : 17            | Index : 18 |%n"
-      + "|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "|              |       |         | At start point | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 7          | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23 09:01:00.0 | 12         |%n"
-      + "| MODIFICATION | teSt  | 1       |----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "|              |       |         | At end point   | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 20         | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23 09:01:00.0 | 12         |%n"
-      + "|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"));
+      + "|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "|              |       |         |                | *         |           |           |           |           |            |           |           |           |           |            |            |            |            |            |            |            |                               |            |%n"
+      + "| TYPE         | TABLE | PRIMARY |                | VAR1      | VAR2      | VAR3      | VAR4      | VAR5      | VAR6       | VAR7      | VAR8      | VAR9      | VAR10     | VAR11      | VAR12      | VAR13      | VAR14      | VAR15      | VAR16      | VAR17      | VAR18                         | VAR19      |%n"
+      + "|              |       | KEY     |                | (NUMBER)  | (TEXT)    | (TEXT)    | (TEXT)    | (TEXT)    | (DATE)     | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)   | (TEXT)     | (TEXT)     | (NUMBER)   | (NUMBER)   | (NUMBER)   | (TEXT)     | (DATE_TIME)                   | (TEXT)     |%n"
+      + "|              |       |         |                | Index : 0 | Index : 1 | Index : 2 | Index : 3 | Index : 4 | Index : 5  | Index : 6 | Index : 7 | Index : 8 | Index : 9 | Index : 10 | Index : 11 | Index : 12 | Index : 13 | Index : 14 | Index : 15 | Index : 16 | Index : 17                    | Index : 18 |%n"
+      + "|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "|              |       |         | At start point | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 7          | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23T09:01:00.000000000 | 12         |%n"
+      + "| MODIFICATION | teSt  | 1       |----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "|              |       |         | At end point   | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 20         | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23T09:01:00.000000000 | 12         |%n"
+      + "|--------------|-------|---------|----------------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"));
     Assertions.assertThat(byteArrayOutputStream7).hasToString(String.format("[Row at end point of Change at index 0 (with primary key : [1]) of Changes on teSt table of '/jdbc:sqlite:target/testDerby.db']%n"
-      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "|         | *         |           |           |           |           |            |           |           |           |           |            |            |            |            |            |            |            |                       |            |%n"
-      + "| PRIMARY | VAR1      | VAR2      | VAR3      | VAR4      | VAR5      | VAR6       | VAR7      | VAR8      | VAR9      | VAR10     | VAR11      | VAR12      | VAR13      | VAR14      | VAR15      | VAR16      | VAR17      | VAR18                 | VAR19      |%n"
-      + "| KEY     | (NUMBER)  | (TEXT)    | (TEXT)    | (TEXT)    | (TEXT)    | (DATE)     | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)   | (TEXT)     | (TEXT)     | (NUMBER)   | (NUMBER)   | (NUMBER)   | (TEXT)     | (TEXT)                | (TEXT)     |%n"
-      + "|         | Index : 0 | Index : 1 | Index : 2 | Index : 3 | Index : 4 | Index : 5  | Index : 6 | Index : 7 | Index : 8 | Index : 9 | Index : 10 | Index : 11 | Index : 12 | Index : 13 | Index : 14 | Index : 15 | Index : 16 | Index : 17            | Index : 18 |%n"
-      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"
-      + "| 1       | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 20         | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23 09:01:00.0 | 12         |%n"
-      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-----------------------|------------|%n"));
+      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "|         | *         |           |           |           |           |            |           |           |           |           |            |            |            |            |            |            |            |                               |            |%n"
+      + "| PRIMARY | VAR1      | VAR2      | VAR3      | VAR4      | VAR5      | VAR6       | VAR7      | VAR8      | VAR9      | VAR10     | VAR11      | VAR12      | VAR13      | VAR14      | VAR15      | VAR16      | VAR17      | VAR18                         | VAR19      |%n"
+      + "| KEY     | (NUMBER)  | (TEXT)    | (TEXT)    | (TEXT)    | (TEXT)    | (DATE)     | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)  | (NUMBER)   | (TEXT)     | (TEXT)     | (NUMBER)   | (NUMBER)   | (NUMBER)   | (TEXT)     | (DATE_TIME)                   | (TEXT)     |%n"
+      + "|         | Index : 0 | Index : 1 | Index : 2 | Index : 3 | Index : 4 | Index : 5  | Index : 6 | Index : 7 | Index : 8 | Index : 9 | Index : 10 | Index : 11 | Index : 12 | Index : 13 | Index : 14 | Index : 15 | Index : 16 | Index : 17                    | Index : 18 |%n"
+      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"
+      + "| 1       | 1         | 13        | 2         | 14        | 15        | 2007-12-23 | 3.3       | 4.4       | 5.5       | 6.6       | 20         | 8          | 16         | 9          | 10.1       | 11         | 09:01:00   | 2007-12-23T09:01:00.000000000 | 12         |%n"
+      + "|---------|-----------|-----------|-----------|-----------|-----------|------------|-----------|-----------|-----------|-----------|------------|------------|------------|------------|------------|------------|------------|-------------------------------|------------|%n"));
     Assertions.assertThat(byteArrayOutputStream8).hasToString(String.format("[Value at index 0 (column name : VAR1) of Row at end point of Change at index 0 (with primary key : [1]) of Changes on teSt table of '/jdbc:sqlite:target/testDerby.db']%n"
       + "|----------|%n"
       + "| VAR1     |%n"
@@ -267,9 +268,9 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .column("var15").isOfClass(Double.class, false)
       .column("var16").isOfClass(Integer.class, false)
       .column("var17").isOfClass(String.class, false)
-      .column("var18").isOfClass(String.class, false)
+      .column("var18").isOfClass(Timestamp.class, false)
       .column("var19").isOfClass(String.class, false)
-      .column("var20").isOfClass(String.class, false)
+      .column("var20").isOfClass(byte[].class, false)
     ;
 
     assertThat(changes).change()
@@ -290,9 +291,9 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .column("var15").isOfClass(Double.class, false)
       .column("var16").isOfClass(Integer.class, false)
       .column("var17").isOfClass(String.class, false)
-      .column("var18").isOfClass(String.class, false)
+      .column("var18").isOfClass(Timestamp.class, false)
       .column("var19").isOfClass(String.class, false)
-      .column("var20").isOfClass(String.class, false)
+      .column("var20").isOfClass(byte[].class, false)
     ;
   }
 
@@ -321,7 +322,7 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .column("var15").hasValues(10.1)
       .column("var16").hasValues(11)
       .column("var17").hasValues("09:01:00")
-      .column("var18").hasValues("2007-12-23 09:01:00.0")
+      .column("var18").hasValues("2007-12-23T09:01:00")
       .column("var19").hasValues("12")
     ;
 
@@ -343,7 +344,7 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .column("var15").hasValues(10.1)
       .column("var16").hasValues(11)
       .column("var17").hasValues("09:01:00")
-      .column("var18").hasValues("2007-12-23 09:01:00.0")
+      .column("var18").hasValues("2007-12-23T09:01:00")
       .column("var19").hasValues("12")
     ;
   }
@@ -373,7 +374,7 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .column("var15").containsValues(10.1)
       .column("var16").containsValues(11)
       .column("var17").containsValues("09:01:00")
-      .column("var18").containsValues("2007-12-23 09:01:00.0")
+      .column("var18").containsValues("2007-12-23T09:01:00")
       .column("var19").containsValues("12")
     ;
   }
@@ -403,9 +404,9 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .column("var15").isNumber(false).isOfType(ValueType.NUMBER, false)
       .column("var16").isNumber(false).isOfType(ValueType.NUMBER, false)
       .column("var17").isText(false).isOfType(ValueType.TEXT, false)
-      .column("var18").isText(false).isOfType(ValueType.TEXT, false)
+      .column("var18").isDateTime(false).isOfType(ValueType.DATE_TIME, false)
       .column("var19").isText(false).isOfType(ValueType.TEXT, false)
-      .column("var20").isText(false).isOfType(ValueType.TEXT, false)
+      .column("var20").isBytes(false).isOfType(ValueType.BYTES, false)
     ;
 
     assertThat(changes).change()
@@ -426,9 +427,9 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .column("var15").isNumber(false).isOfType(ValueType.NUMBER, false)
       .column("var16").isNumber(false).isOfType(ValueType.NUMBER, false)
       .column("var17").isText(false).isOfType(ValueType.TEXT, false)
-      .column("var18").isText(false).isOfType(ValueType.TEXT, false)
+      .column("var18").isDateTime(false).isOfType(ValueType.DATE_TIME, false)
       .column("var19").isText(false).isOfType(ValueType.TEXT, false)
-      .column("var20").isText(false).isOfType(ValueType.TEXT, false)
+      .column("var20").isBytes(false).isOfType(ValueType.BYTES, false)
     ;
   }
 
@@ -458,7 +459,7 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .column("var15").hasValues(10.1)
       .column("var16").hasValues(11)
       .column("var17").hasValues("09:01:00")
-      .column("var18").hasValues("2007-12-23 09:01:00.0")
+      .column("var18").hasValues("2007-12-23T09:01:00")
       .column("var19").hasValues("12")
     ;
 
@@ -480,7 +481,7 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .column("var15").hasValues(10.1, 10.1)
       .column("var16").hasValues(11, 11)
       .column("var17").hasValues("09:01:00", "09:01:00")
-      .column("var18").hasValues("2007-12-23 09:01:00.0", "2007-12-23 09:01:00.0")
+      .column("var18").hasValues("2007-12-23T09:01:00", "2007-12-23T09:01:00")
       .column("var19").hasValues("12", "12")
     ;
   }
@@ -497,14 +498,14 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .hasValues(1, "13", "2", "14", "15",
         DateValue.of(2007, 12, 23), 3.3, 4.4, 5.5, 6.6,
         20, "8", "16", 9, 10.1,
-        11, "09:01:00", "2007-12-23 09:01:00.0", "12")
+        11, "09:01:00", "2007-12-23T09:01:00", "12")
     ;
 
     assertThat(changes).change().rowAtStartPoint()
       .hasValues(1, "13", "2", "14", "15",
         DateValue.of(2007, 12, 23), 3.3, 4.4, 5.5, 6.6,
         7, "8", "16", 9, 10.1,
-        11, "09:01:00", "2007-12-23 09:01:00.0", "12")
+        11, "09:01:00", "2007-12-23T09:01:00", "12")
     ;
   }
 
@@ -534,9 +535,9 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .value("var15").isOfClass(Double.class)
       .value("var16").isOfClass(Integer.class)
       .value("var17").isOfClass(String.class)
-      .value("var18").isOfClass(String.class)
+      .value("var18").isOfClass(Timestamp.class)
       .value("var19").isOfClass(String.class)
-      .value("var20").isOfClass(String.class)
+      .value("var20").isOfClass(byte[].class)
     ;
 
     assertThat(changes).change().rowAtStartPoint()
@@ -557,9 +558,9 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .value("var15").isOfClass(Double.class)
       .value("var16").isOfClass(Integer.class)
       .value("var17").isOfClass(String.class)
-      .value("var18").isOfClass(String.class)
+      .value("var18").isOfClass(Timestamp.class)
       .value("var19").isOfClass(String.class)
-      .value("var20").isOfClass(String.class)
+      .value("var20").isOfClass(byte[].class)
     ;
   }
 
@@ -589,7 +590,7 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .value("var15").isEqualTo(10.1)
       .value("var16").isEqualTo(11)
       .value("var17").isEqualTo("09:01:00")
-      .value("var18").isEqualTo("2007-12-23 09:01:00.0")
+      .value("var18").isEqualTo("2007-12-23T09:01:00")
       .value("var19").isEqualTo("12")
     ;
 
@@ -611,7 +612,7 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .value("var15").isEqualTo(10.1)
       .value("var16").isEqualTo(11)
       .value("var17").isEqualTo("09:01:00")
-      .value("var18").isEqualTo("2007-12-23 09:01:00.0")
+      .value("var18").isEqualTo("2007-12-23T09:01:00")
       .value("var19").isEqualTo("12")
     ;
   }
@@ -642,7 +643,7 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .value("var15").isNotEqualTo(11.1)
       .value("var16").isNotEqualTo(12)
       .value("var17").isNotEqualTo("09:02:00")
-      .value("var18").isNotEqualTo("2007-12-24 09:01:00.0")
+      .value("var18").isNotEqualTo("2007-12-24T09:01:00")
       .value("var19").isNotEqualTo("121")
     ;
 
@@ -664,7 +665,7 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .value("var15").isNotEqualTo(11.1)
       .value("var16").isNotEqualTo(12)
       .value("var17").isNotEqualTo("09:02:00")
-      .value("var18").isNotEqualTo("2007-12-24 09:01:00.0")
+      .value("var18").isNotEqualTo("2007-12-24T09:01:00")
       .value("var19").isNotEqualTo("121")
     ;
   }
@@ -695,9 +696,9 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .value("var15").isNumber().isOfType(ValueType.NUMBER)
       .value("var16").isNumber().isOfType(ValueType.NUMBER)
       .value("var17").isText().isOfType(ValueType.TEXT)
-      .value("var18").isText().isOfType(ValueType.TEXT)
+      .value("var18").isDateTime().isOfType(ValueType.DATE_TIME)
       .value("var19").isText().isOfType(ValueType.TEXT)
-      .value("var20").isText().isOfType(ValueType.TEXT)
+      .value("var20").isBytes().isOfType(ValueType.BYTES)
     ;
 
     assertThat(changes).change().rowAtStartPoint()
@@ -718,9 +719,9 @@ public class SqliteDatabase_JdbcUrl_DDD_Test extends AbstractSqliteTest {
       .value("var15").isNumber().isOfType(ValueType.NUMBER)
       .value("var16").isNumber().isOfType(ValueType.NUMBER)
       .value("var17").isText().isOfType(ValueType.TEXT)
-      .value("var18").isText().isOfType(ValueType.TEXT)
+      .value("var18").isDateTime().isOfType(ValueType.DATE_TIME)
       .value("var19").isText().isOfType(ValueType.TEXT)
-      .value("var20").isText().isOfType(ValueType.TEXT)
+      .value("var20").isBytes().isOfType(ValueType.BYTES)
     ;
   }
 }
