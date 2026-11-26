@@ -18,7 +18,6 @@ import static com.ninja_squad.dbsetup.Operations.sequenceOf;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.sql.Time;
 import java.sql.Timestamp;
 import java.util.logging.Level;
 import javax.sql.DataSource;
@@ -70,7 +69,7 @@ public abstract class AbstractSqliteTest extends AbstractDatabaseTest {
     .values(1, "13", "2", "14", "15",
       Timestamp.valueOf("2007-12-23 09:01:00"), 3.3, 4.4, 5.5, 6.6,
       7, "8", "16", 9, 10.1,
-      11, Time.valueOf("09:01:00"), Timestamp.valueOf("2007-12-23 09:01:00"), "12", BYTES)
+      11, "09:01:00", Timestamp.valueOf("2007-12-23 09:01:00"), "12", BYTES)
     .build();
   private static final Operation OPERATIONS = sequenceOf(DELETE_ALL, INSERT_TEST);
   private static final DbSetup DB_SETUP = new DbSetup(new DriverManagerDestination("jdbc:sqlite:target/testDerby.db", "", ""),
