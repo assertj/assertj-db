@@ -3,5 +3,14 @@
   "devDependencies": {
     "@antora/collector-extension": "1.0.3",
     "antora": "3.2.2"
+  },
+  "overrides": {
+    "@antora/collector-extension": {
+      "js-yaml": "^4.3.3"
+    },
+    "decompress": "npm:@xhmikosr/decompress@^11.1.4",
+    "readdir-glob": {
+      "minimatch": "^11.0.12"
+    }
   }
 }
