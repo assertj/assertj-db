@@ -15,6 +15,7 @@
  */
 package org.assertj.db.api.assertions;
 
+import static org.assertj.core.api.Assertions.fail;
 import static org.assertj.db.api.Assertions.assertThat;
 
 import org.assertj.core.api.Assertions;
@@ -60,6 +61,7 @@ public class AssertOnRowOfChangeExistence_DoesNotExist_Test extends AbstractTest
 
     try {
       assertThat(changes).change().rowAtEndPoint().doesNotExist();
+      fail("An exception must be raised");
     } catch (AssertionError e) {
       Assertions.assertThat(e.getMessage()).isEqualTo(String.format("[Row at end point of Change at index 0 (on table : ACTOR and with primary key : [4]) of Changes on tables of 'sa/jdbc:h2:mem:test'] %n"
         + "Expecting not exist but exists"));

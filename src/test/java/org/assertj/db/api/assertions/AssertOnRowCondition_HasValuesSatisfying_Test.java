@@ -15,6 +15,7 @@
  */
 package org.assertj.db.api.assertions;
 
+import static org.assertj.core.api.Assertions.fail;
 import static org.assertj.db.api.Assertions.assertThat;
 
 import java.util.UUID;
@@ -107,6 +108,7 @@ public class AssertOnRowCondition_HasValuesSatisfying_Test extends AbstractTest 
           "1950-09-21",
           UUID.fromString("30B443AE-C0C9-4790-9BEC-CE1380808435")
         );
+      fail("An exception must be raised");
     } catch (AssertionError e) {
       Assertions.assertThat(e.getMessage()).isEqualTo(String.format(
         "[Row at end point of Change at index 0 (with primary key : [4]) of Changes on ACTOR table of 'sa/jdbc:h2:mem:test'] %n"
@@ -123,6 +125,7 @@ public class AssertOnRowCondition_HasValuesSatisfying_Test extends AbstractTest 
         "1949-10-08",
         UUID.fromString("648DFAC8-14AC-47F7-95CF-3475525A3BE3")
       );
+      fail("An exception must be raised");
     } catch (AssertionError e) {
       Assertions.assertThat(e.getMessage()).isEqualTo(String.format("[Row at index 0 of ACTOR table] %n"
         + "Expecting that the value at index 2:%n"
