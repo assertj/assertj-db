@@ -180,6 +180,8 @@
         <artifactId>maven-javadoc-plugin</artifactId>
         <configuration>
           <javadocDirectory>${rootDirectory}/src/main/javadoc/</javadocDirectory>
+          <!-- not target/site, which is the output directory of the Antora site -->
+          <reportOutputDirectory>${project.build.directory}/reports</reportOutputDirectory>
         </configuration>
       </plugin>
       <plugin>
@@ -223,6 +225,8 @@
           <playbookFile>src/docs/antora/antora-playbook.yml</playbookFile>
           <options>
             <option>log-level=info</option>
+            <!-- this standalone build has no assertj-core component for the xref in antora.yml to resolve against -->
+            <option>attribute=assertj-core-javadoc=https://docs.assertj.dev/assertj-core/3.27/api</option>
           </options>
         </configuration>
       </plugin>
