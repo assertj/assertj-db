@@ -17,9 +17,9 @@
   <inceptionYear>2015</inceptionYear>
 
   <scm>
-    <developerConnection>scm:git:ssh://git@github.com/assertj/assertj-db.git</developerConnection>
-    <connection>scm:git:ssh://git@github.com/assertj/assertj-db.git</connection>
-    <url>git@github.com:assertj/assertj-db</url>
+    <developerConnection>scm:git:https://github.com/assertj/assertj-db.git</developerConnection>
+    <connection>scm:git:https://github.com/assertj/assertj-db.git</connection>
+    <url>https://github.com/assertj/assertj-db</url>
     <tag>assertj-db-3.0.2</tag>
   </scm>
 

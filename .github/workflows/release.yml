@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  MAVEN_ARGS: -B -V -ntp -e -Djansi.passthrough=true -Dstyle.color=always -Djacoco.skip=true
+
+jobs:
+
+  publish-release:
+
+    name: Publish Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to push the release commits and tag
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Maven Central
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          server-id: central
+          server-username-env-var: MAVEN_CENTRAL_USERNAME
+          server-password-env-var: MAVEN_CENTRAL_TOKEN
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+
+      - name: Publish to Maven Central
+        run: |
+          git config user.name '${{ github.actor }}'
+          git config user.email '${{ github.actor }}@users.noreply.github.com'
+          ./mvnw $MAVEN_ARGS -Dpassword=${{ secrets.GITHUB_TOKEN }} release:prepare release:perform
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_TOKEN: ${{ secrets.MAVEN_CENTRAL_TOKEN }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+
+  trigger-docs-build:
+
+    name: Trigger docs.assertj.dev build
+    needs: publish-release
+    uses: assertj/.github/.github/workflows/trigger-docs-build.yml@main
+    secrets:
+      client-id: ${{ vars.ASSERTJ_BUILDS_CLIENT_ID }}
+      private-key: ${{ secrets.ASSERTJ_BUILDS_PRIVATE_KEY }}
